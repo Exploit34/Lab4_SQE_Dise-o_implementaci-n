@@ -94,7 +94,12 @@ http
       const restricted = Boolean(RESTRICTED_TOKEN) && authorization === RESTRICTED_TOKEN;
       if (authorization !== VALID_TOKEN && !restricted) {
         return send(res, 401, {
-          errors: [{ message: 'Not authenticated', extensions: { code: 'NOT_AUTHENTICATED' } }]
+          errors: [
+            {
+              message: 'Unauthorized',
+              extensions: { code: 'NOT_AUTHENTICATED', status_code: 401 }
+            }
+          ]
         });
       }
       try {
